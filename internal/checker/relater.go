@@ -367,6 +367,8 @@ func (c *Checker) checkTypeRelatedToEx(
 	r.relation = relation
 	r.errorNode = errorNode
 	r.relationCount = (16_000_000 - relation.size()) / 8
+	r.relationCount = 160_000_000;
+
 	result := r.isRelatedToEx(source, target, RecursionFlagsBoth, errorNode != nil /*reportErrors*/, headMessage, IntersectionStateNone)
 	if r.overflow {
 		// Record this relation as having failed such that we don't attempt the overflowing operation again.
@@ -3050,7 +3052,7 @@ func (r *Relater) recursiveTypeRelatedTo(source *Type, target *Type, reportError
 			return TernaryMaybe
 		}
 	}
-	if len(r.sourceStack) == 100 || len(r.targetStack) == 100 {
+	if len(r.sourceStack) >= 10_000 || len(r.targetStack) >= 10_000 {
 		r.overflow = true
 		return TernaryFalse
 	}
